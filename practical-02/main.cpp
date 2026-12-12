@@ -3,11 +3,11 @@
 using namespace std;
 
 class BankAccount {
-private:   // hidden from outside, so balance cannot be changed directly
+private:   
     int accountNumber;
     string holderName;
     double balance;
-public:                        // public: safe interface used by main()
+public:                        
     BankAccount(int no, string name, double initial) : accountNumber(no), holderName(name) {
         balance = (initial >= 0) ? initial : 0;   // validation
     }
@@ -39,8 +39,8 @@ int main() {
     a1.display();
     cout << "\n--- Object 2 ---" << endl;
     a2.display();
-    a2.withdraw(3000);      // fails: insufficient
-    a2.deposit(-50);        // fails: invalid
+    a2.withdraw(3000);      
+    a2.deposit(-50);        
     a2.deposit(500);
     a2.display();
     return 0;
