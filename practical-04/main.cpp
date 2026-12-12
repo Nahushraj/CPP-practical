@@ -18,10 +18,10 @@ int main() {
     {
         unique_ptr<Resource> u1 = make_unique<Resource>("File-A");
         u1->use();
-        unique_ptr<Resource> u2 = move(u1);   // ownership transferred
+        unique_ptr<Resource> u2 = move(u1);  
         cout << "  u1 empty after move? " << (u1 == nullptr ? "yes" : "no") << endl;
         u2->use();
-    }   // released automatically
+    }   
 
     cout << "\n2) shared_ptr (shared ownership)" << endl;
     {
@@ -33,7 +33,7 @@ int main() {
             s2->use();
         }
         cout << "  use_count = " << s1.use_count() << " (second owner gone)" << endl;
-    }   // released when last owner dies
+    }  
 
     cout << "\n3) 100000 iterations with unique_ptr (no leak)" << endl;
     long sum = 0;
