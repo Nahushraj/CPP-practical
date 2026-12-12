@@ -2,7 +2,6 @@
 #include <string>
 using namespace std;
 
-// Singleton: only one AppSettings object can ever exist
 class AppSettings {
     string theme; int fontSize;
     AppSettings() : theme("Light"), fontSize(12) {
