@@ -1,7 +1,6 @@
 #include <iostream>
 using namespace std;
 
-// Function overloading
 int add(int a, int b) { return a + b; }
 double add(double a, double b) { return a + b; }
 int add(int a, int b, int c) { return a + b + c; }
@@ -10,7 +9,7 @@ class ComplexNumber {
     double real, imag;
 public:
     ComplexNumber(double r = 0, double i = 0) : real(r), imag(i) {}
-    ComplexNumber operator+(const ComplexNumber& o) const {   // operator overloading
+    ComplexNumber operator+(const ComplexNumber& o) const {  
         return ComplexNumber(real + o.real, imag + o.imag);
     }
     void show() const {
