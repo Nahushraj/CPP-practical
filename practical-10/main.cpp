@@ -23,7 +23,7 @@ public:
     void withdraw(double amt) {
         if (amt <= 0) throw InvalidAmount();
         if (amt > balance) throw InsufficientFunds();
-        balance -= amt;              // changed only after all checks pass
+        balance -= amt;              
     }
     double getBalance() const { return balance; }
 };
