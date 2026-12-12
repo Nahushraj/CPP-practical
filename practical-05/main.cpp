@@ -9,7 +9,7 @@ public:
     Person(string n, int a) : name(n), age(a) {}
     void displayPerson() const { cout << "Name: " << name << ", Age: " << age << endl; }
 };
-class Student : public Person {          // single inheritance
+class Student : public Person {          
 protected:
     int studentId; string course;
 public:
@@ -19,7 +19,7 @@ public:
         cout << "Student ID: " << studentId << ", Course: " << course << endl;
     }
 };
-class GraduateStudent : public Student { // multilevel inheritance
+class GraduateStudent : public Student { 
     string researchTopic, supervisor;
 public:
     GraduateStudent(string n, int a, int id, string c, string topic, string sup)
