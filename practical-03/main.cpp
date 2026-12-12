@@ -11,14 +11,14 @@ public:
         for (size_t i = 0; i < n; ++i) data[i] = value;
         cout << "Parameterized constructor (size " << n << ")" << endl;
     }
-    // 1. Destructor: releases the owned array
+   
     ~IntArray() { delete[] data; }
-    // 2. Copy constructor: deep copy
+   
     IntArray(const IntArray& o) : data(new int[o.size]), size(o.size) {
         for (size_t i = 0; i < size; ++i) data[i] = o.data[i];
         cout << "Copy constructor" << endl;
     }
-    // 3. Copy assignment: deep copy, safe against self-assignment
+   
     IntArray& operator=(const IntArray& o) {
         cout << "Copy assignment" << endl;
         if (this != &o) {
@@ -29,12 +29,12 @@ public:
         }
         return *this;
     }
-    // 4. Move constructor: steals the pointer
+   
     IntArray(IntArray&& o) noexcept : data(o.data), size(o.size) {
         o.data = nullptr; o.size = 0;
         cout << "Move constructor" << endl;
     }
-    // 5. Move assignment: releases own resource, steals the other's
+   
     IntArray& operator=(IntArray&& o) noexcept {
         cout << "Move assignment" << endl;
         if (this != &o) {
@@ -54,17 +54,17 @@ public:
 
 int main() {
     cout << "Name: Nahushraj" << endl;
-    IntArray a;                     // default
-    IntArray b(3, 7);               // parameterized
-    IntArray c = b;                 // copy constructor
-    c.set(0, 99);                   // proves deep copy
+    IntArray a;                    
+    IntArray b(3, 7);               
+    IntArray c = b;                 
+    c.set(0, 99);                   
     b.show("b"); c.show("c");
-    a = b;                          // copy assignment
+    a = b;                         
     a.show("a");
-    IntArray d = move(b);           // move constructor
+    IntArray d = move(b);           
     d.show("d"); b.show("b (moved-from)");
     IntArray e;
-    e = move(c);                    // move assignment
+    e = move(c);                    
     e.show("e"); c.show("c (moved-from)");
     return 0;
 }
