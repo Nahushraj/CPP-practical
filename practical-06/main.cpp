@@ -6,9 +6,9 @@ using namespace std;
 
 class Shape {
 public:
-    virtual double area() const = 0;     // pure virtual -> Shape is abstract
+    virtual double area() const = 0;     
     virtual const char* name() const = 0;
-    virtual ~Shape() {}                  // virtual destructor
+    virtual ~Shape() {}                  
 };
 class Circle : public Shape {
     double r;
@@ -34,12 +34,11 @@ public:
 
 int main() {
     cout << "Name: Nahushraj" << endl;
-    // Shape s;  // ERROR: cannot instantiate abstract class
     vector<unique_ptr<Shape>> shapes;
     shapes.push_back(make_unique<Circle>(5));
     shapes.push_back(make_unique<Rectangle>(4, 6));
     shapes.push_back(make_unique<Triangle>(3, 8));
-    for (const auto& s : shapes)          // base-class interface, derived behaviour
+    for (const auto& s : shapes)         
         cout << s->name() << " area = " << s->area() << endl;
     return 0;
 }
