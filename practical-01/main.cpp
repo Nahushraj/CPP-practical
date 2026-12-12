@@ -1,11 +1,11 @@
-// Practical 01: C++ fundamentals - data types, constants, variables, operators, input/output.
+
 #include <iostream>
 #include <limits>
 #include <string>
 using namespace std;
 
-const int MAX_MARKS = 100;    // constant: maximum marks per subject
-const int PASS_MARK = 40;     // constant: minimum marks to pass one subject
+const int MAX_MARKS = 100;    
+const int PASS_MARK = 40;     
 const int SUBJECTS = 3;
 
 // Keeps asking until the user enters a whole number between 0 and MAX_MARKS.
@@ -16,8 +16,8 @@ bool readMarks(int subjectNo, int& marks) {
         if (cin >> marks && marks >= 0 && marks <= MAX_MARKS) return true;
         if (cin.eof()) return false;
         cout << "Invalid marks. Please enter a number between 0 and " << MAX_MARKS << "." << endl;
-        cin.clear();                                              // reset the error state
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');      // discard the bad input
+        cin.clear();                                              
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');      
     }
 }
 
@@ -36,7 +36,7 @@ int main() {
         }
     }
 
-    int total = 0;                                               // arithmetic operators
+    int total = 0;                                               
     for (int m : marks) total += m;
     double percent = (total * 100.0) / (SUBJECTS * MAX_MARKS);
 
