@@ -6,7 +6,7 @@ using namespace std;
 
 template <typename T>
 class Stack {
-    stack<T> items;                      // STL container used internally
+    stack<T> items;                     
 public:
     void push(const T& v) { items.push(v); }
     void pop() {
